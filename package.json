@@ -1,0 +1,55 @@
+{
+  "name": "siuuuuu-success",
+  "displayName": "Siuuuuu Success",
+  "description": "Play a SIUUUUU sound whenever a terminal command succeeds.",
+  "version": "1.0.0",
+  "publisher": "kartik",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onTerminalShellIntegration"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "siuuuuu.toggle",
+        "title": "Siuuuuu: Toggle Success Sound"
+      },
+      {
+        "command": "siuuuuu.test",
+        "title": "Siuuuuu: Test Sound"
+      }
+    ],
+    "configuration": {
+      "title": "Siuuuuu Success",
+      "properties": {
+        "siuuuuuSuccess.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable the SIUUUUU success sound."
+        },
+        "siuuuuuSuccess.volume": {
+          "type": "number",
+          "default": 0.5,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Volume level from 0.0 to 1.0."
+        },
+        "siuuuuuSuccess.cooldownMs": {
+          "type": "number",
+          "default": 3000,
+          "minimum": 500,
+          "maximum": 30000,
+          "description": "Minimum time between success sounds in milliseconds."
+        }
+      }
+    }
+  }
+}
